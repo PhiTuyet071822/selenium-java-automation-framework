@@ -17,11 +17,7 @@ public class DashboardPage {
     }
 
     public boolean waitUntilDashboardVisible() {
-        try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(dashboardHeader));
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        return wait.until(ExpectedConditions.urlContains("/dashboard"));
     }
+
 }

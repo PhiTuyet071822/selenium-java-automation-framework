@@ -12,6 +12,7 @@ public class LoginPage {
     private By usernameInput = By.name("username");
     private By passwordInput = By.name("password");
     private By loginButton   = By.cssSelector("button[type='submit']");
+    private By errorMessage = By.cssSelector(".oxd-alert-content-text");
 
     public LoginPage(WebDriver driver, WebDriverWait wait) {
         this.driver = driver;
@@ -27,6 +28,15 @@ public class LoginPage {
         wait.until(ExpectedConditions.elementToBeClickable(usernameInput)).sendKeys(username);
         driver.findElement(passwordInput).sendKeys(password);
         driver.findElement(loginButton).click();
-        wait.until(ExpectedConditions.urlContains("/dashboard"));
+    }
+
+    public boolean isErrorMessageDisplayed() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(errorMessage)
+        ).isDisplayed();
+    }
+
+    public String getErrorMessageText() {
+        return driver.findElement(errorMessage).getText();
     }
 }

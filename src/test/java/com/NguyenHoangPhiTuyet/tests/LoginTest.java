@@ -22,4 +22,23 @@ public class LoginTest extends BaseTest {
                 "Dashboard should be displayed after login"
         );
     }
+
+    @Test
+    public void loginWithInvalidPassword_shouldShowErrorMessage() {
+        LoginPage loginPage = new LoginPage(driver, wait);
+
+        loginPage.open();
+        loginPage.login("Admin", "wrongpassword");
+
+        Assert.assertTrue(
+                loginPage.isErrorMessageDisplayed(),
+                "Error message should be displayed when login fails"
+        );
+
+        Assert.assertEquals(
+                loginPage.getErrorMessageText(),
+                "Invalid credentials",
+                "Error message text should be correct"
+        );
+    }
 }
